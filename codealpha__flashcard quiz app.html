@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>FlashLearn | Flashcard Quiz App</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <main class="app">
+        <header>
+            <div class="logo">✦ FlashLearn</div>
+            <p>Study smarter, one flashcard at a time.</p>
+        </header>
+
+        <section class="study-panel">
+            <div class="progress-info">XXXxxxx
+                <span id="cardCount"></span>
+                <span id="percent"></span>
+            </div>
+
+            <div class="progress-track">
+                <div id="progressBar"></div>
+            </div>
+
+            <div class="flashcard" id="flashcard">
+                <span id="cardLabel">QUESTION</span>
+                <h2 id="cardContent" aria-live="polite"></h2>
+            </div>
+
+            <button id="showAnswer" class="primary wide">
+                Show Answer
+            </button>
+
+            <div class="navigation">
+                <button id="previous">← Previous</button>
+                <button id="next">Next →</button>
+            </div>
+        </section>
+
+        <section class="actions">
+            <button id="addCard" class="primary">
+                + Add Flashcard
+            </button>
+            <button id="editCard">Edit Card</button>
+            <button id="deleteCard" class="danger">
+                Delete Card
+            </button>
+        </section>
+
+        <dialog id="cardDialog">
+            <form id="cardForm">
+                <h2 id="formTitle">Add Flashcard</h2>
+
+                <label for="question">Question</label>
+                <textarea id="question" required
+                    placeholder="Enter your question"></textarea>
+
+                <label for="answer">Answer</label>
+                <textarea id="answer" required
+                    placeholder="Enter your answer"></textarea>
+
+                <div class="form-actions">
+                    <button type="submit" class="primary">
+                        Save Card
+                    </button>
+                    <button type="button" id="cancel">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </dialog>
+
+        <dialog id="deleteDialog">
+            <h2>Delete Flashcard?</h2>
+            <p>Are you sure you want to delete this card?
+               This action cannot be undone.</p>
+            <div class="form-actions">
+                <button id="confirmDelete" class="danger">
+                    Delete
+                </button>
+                <button id="cancelDelete">Cancel</button>
+            </div>
+        </dialog>
+
+        <div id="toast" role="status"></div>
+
+        <footer>CodeAlpha Internship · Task 1</footer>
+    </main>
+
+</body>
+</html>

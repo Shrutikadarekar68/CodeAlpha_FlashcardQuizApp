@@ -1,0 +1,279 @@
+style.css
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ede9fe, #faf5ff, #dbeafe);
+    color: #25213b;
+    padding: 35px 16px;
+}
+
+.app {
+    max-width: 650px;
+    margin: auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.logo {
+    font-size: 42px;
+    font-weight: 800;
+    color: #6d28d9;
+}
+
+header p {
+    color: #625a76;
+    margin-top: 8px;
+}
+
+.study-panel {
+    background: white;
+    border-radius: 24px;
+    padding: 28px;
+    box-shadow: 0 12px 35px rgba(70, 40, 120, 0.12);
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    font-weight: 600;
+    color: #6d28d9;
+}
+
+.progress-track {
+    height: 8px;
+    background: #ede9fe;
+    border-radius: 20px;
+    margin: 12px 0 22px;
+    overflow: hidden;
+}
+
+#progressBar {
+    height: 100%;
+    background: #7c3aed;
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+.flashcard {
+    min-height: 260px;
+    background: linear-gradient(135deg, #7c3aed, #a855f7);
+    color: white;
+    border-radius: 20px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+#cardLabel {
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: bold;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 7px 16px;
+    border-radius: 30px;
+    margin-bottom: 18px;
+}
+
+#cardContent {
+    font-size: 26px;
+    line-height: 1.4;
+}
+
+.flashcard.answer {
+    background: linear-gradient(135deg, #4338ca, #6366f1);
+}
+
+.flip {
+    animation: flipCard 0.35s ease;
+}
+
+@keyframes flipCard {
+    from {
+        transform: rotateY(90deg);
+        opacity: 0.4;
+    }
+    to {
+        transform: rotateY(0deg);
+        opacity: 1;
+    }
+}
+
+button {
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    border: 1px solid #ddd6fe;
+    border-radius: 12px;
+    padding: 13px 18px;
+    background: #f5f3ff;
+    color: #6d28d9;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+button:hover:not(:disabled) {
+    transform: translateY(-2px);
+}
+
+button:focus-visible, textarea:focus-visible {
+    outline: 3px solid #a78bfa;
+    outline-offset: 3px;
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.primary {
+    background: #6d28d9;
+    color: white;
+    border-color: #6d28d9;
+}
+
+.primary:hover:not(:disabled) {
+    background: #5b21b6;
+}
+
+.wide {
+    width: 100%;
+    margin-top: 18px;
+}
+
+.navigation {
+    display: flex;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.navigation button {
+    flex: 1;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 22px;
+}
+
+.danger {
+    color: #b91c1c;
+    background: #fef2f2;
+    border-color: #fecaca;
+}
+
+dialog {
+    width: min(92%, 450px);
+    margin: auto;
+    border: none;
+    border-radius: 20px;
+    padding: 25px;
+    color: #25213b;
+}
+
+dialog::backdrop {
+    background: rgba(25, 15, 45, 0.5);
+}
+
+#cardForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+dialog h2 {
+    color: #6d28d9;
+    margin-bottom: 8px;
+}
+
+dialog p {
+    line-height: 1.5;
+}
+
+label {
+    font-weight: 600;
+}
+
+textarea {
+    width: 100%;
+    min-height: 85px;
+    resize: vertical;
+    padding: 12px;
+    font-family: inherit;
+    font-size: 16px;
+    border: 1px solid #c4b5fd;
+    border-radius: 10px;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+#toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #25213b;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 12px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+}
+
+#toast.visible {
+    opacity: 1;
+}
+
+footer {
+    text-align: center;
+    color: #746b87;
+    font-size: 13px;
+    margin-top: 30px;
+}
+
+@media (max-width: 480px) {
+    .study-panel {
+        padding: 18px;
+    }
+
+    .flashcard {
+        min-height: 220px;
+        padding: 20px;
+    }
+
+    #cardContent {
+        font-size: 21px;
+    }
+
+    .actions button {
+        flex: 1 1 40%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
